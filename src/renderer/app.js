@@ -443,6 +443,16 @@ async function autoSetup() {
   toast($('engine-check').textContent);
 }
 $('auto-setup').onclick = autoSetup;
+$('open-repo').onclick = () => api.engine.openRepo();
+$('import-zip').onclick = async () => {
+  const r = await api.engine.importZip();
+  if (r.canceled) return;
+  if (!r.ok) { $('engine-check').textContent = errText(r.error); toast(errText(r.error)); return; }
+  S.settings = await api.settings.get();
+  fillSettings();
+  await runCheck();
+  toast(t('set.zipOk'));
+};
 $('home-auto').onclick = autoSetup;
 
 window.csT = t;

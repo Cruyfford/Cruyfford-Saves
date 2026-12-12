@@ -14,6 +14,8 @@ contextBridge.exposeInMainWorld('cs', {
   engine: {
     check: () => ipcRenderer.invoke('engine:check'),
     autoSetup: () => ipcRenderer.invoke('engine:autoSetup'),
+    importZip: () => ipcRenderer.invoke('engine:importZip'),
+    openRepo: () => ipcRenderer.invoke('engine:openRepo'),
     discover: () => ipcRenderer.invoke('engine:discover'),
     pair: (ps5) => ipcRenderer.invoke('engine:pair', ps5),
     browse: (ps5, accountId) => ipcRenderer.invoke('engine:browse', ps5, accountId),

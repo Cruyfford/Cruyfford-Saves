@@ -6,7 +6,7 @@ const { Engine } = require('./engine.cjs');
 const { Tools } = require('./tools.cjs');
 const { Cheats } = require('./cheats.cjs');
 const { Community } = require('./community.cjs');
-const { downloadGarlic } = require('./setup.cjs');
+const { downloadGarlic, importZip, findRoot, REPO_PAGE } = require('./setup.cjs');
 
 // ---- settings (JSON in the user data folder) --------------------------------------------
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
@@ -98,8 +98,10 @@ ipcMain.handle('settings:set', (_e, patch) => { const p = { ...(patch || {}) }; 
 ipcMain.handle('settings:pickGarlic', async () => {
   const r = await dialog.showOpenDialog(win, { title: 'GarlicTransfer', properties: ['openDirectory'] });
   if (r.canceled) return null;
-  saveSettings({ garlicRoot: r.filePaths[0] });
-  return r.filePaths[0];
+  let root = r.filePaths[0];
+  try { root = findRoot(root) || root; } catch { /* keep the picked folder */ }
+  saveSettings({ garlicRoot: root });
+  return root;
 });
 ipcMain.handle('settings:pickDownloads', async () => {
   const r = await dialog.showOpenDialog(win, { properties: ['openDirectory', 'createDirectory'] });
@@ -200,3 +202,12 @@ ipcMain.handle('engine:autoSetup', wrap(async () => {
   saveSettings({ garlicRoot: r.root });
   return { root: r.root, ...engine.check(), py: await engine.checkPython() };
 }));
+ipcMain.handle('engine:importZip', wrap(async () => {
+  const pick = await dialog.showOpenDialog(win, { title: 'GarlicTransfer .zip', properties: ['openFile'], filters: [{ name: 'ZIP', extensions: ['zip'] }] });
+  if (pick.canceled) return { canceled: true };
+  const r = importZip(pick.filePaths[0], app.getPath('userData'));
+  send('log', { message: `[setup] zip OK ${r.root}` });
+  saveSettings({ garlicRoot: r.root });
+  return { root: r.root, ...engine.check(), py: await engine.checkPython() };
+}));
+ipcMain.handle('engine:openRepo', () => shell.openExternal(REPO_PAGE));
