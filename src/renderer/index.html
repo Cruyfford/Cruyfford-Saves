@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Cruyfford Saves</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header class="titlebar">
+    <div class="brand" dir="ltr"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z"/><path class="logo-c" d="M20.5 11.5a6 6 0 1 0 0 9"/></svg></span><b>Cruyfford</b><span>Saves</span></div>
+    <div class="tb-actions">
+      <button id="lang-toggle" class="tb-btn" type="button">EN</button>
+      <span class="tb-sep"></span>
+      <button class="tb-btn" id="w-min" type="button" aria-label="min">&#8212;</button>
+      <button class="tb-btn" id="w-max" type="button" aria-label="max">&#9634;</button>
+      <button class="tb-btn tb-close" id="w-close" type="button" aria-label="close">&#10005;</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="sidebar">
+      <div class="side-hero"><div class="ring"><svg viewBox="0 0 32 32"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z"/><path class="logo-c" d="M20.5 11.5a6 6 0 1 0 0 9"/></svg></div></div>
+      <button class="nav current" data-view="home" type="button"><i>▦</i><span data-t="nav.home"></span></button>
+      <button class="nav" data-view="console" type="button"><i>🎮</i><span data-t="nav.console"></span></button>
+      <button class="nav" data-view="library" type="button"><i>🗂</i><span data-t="nav.library"></span></button>
+      <button class="nav" data-view="tools" type="button"><i>🔐</i><span data-t="nav.tools"></span></button>
+      <button class="nav" data-view="cheats" type="button"><i>⚡</i><span data-t="nav.cheats"></span></button>
+      <button class="nav" data-view="editor" type="button"><i>⌗</i><span data-t="nav.editor"></span></button>
+      <button class="nav" data-view="community" type="button"><i>👥</i><span data-t="nav.community"></span></button>
+      <button class="nav" data-view="settings" type="button"><i>⚙</i><span data-t="nav.settings"></span></button>
+      <button class="nav" data-view="about" type="button"><i>ⓘ</i><span data-t="nav.about"></span></button>
+      <div class="side-foot"><span class="dot" id="engine-dot"></span><span id="engine-label" data-t="engine.checking"></span></div>
+    </nav>
+
+    <main>
+      <!-- Home -->
+      <section class="view" data-view="home">
+        <div class="page-head"><h1 data-t="home.title"></h1><p data-t="home.sub"></p></div>
+        <div class="stats">
+          <div class="stat"><span class="stat-ico">🎮</span><div><small data-t="home.consoles"></small><b id="st-consoles">0</b><em id="st-consoles-sub" data-t="home.notScanned"></em></div></div>
+          <div class="stat"><span class="stat-ico">💾</span><div><small data-t="home.saves"></small><b id="st-saves">0</b><em data-t="home.inLibrary"></em></div></div>
+          <div class="stat"><span class="stat-ico">⚡</span><div><small data-t="home.engine"></small><b id="st-engine">—</b><em id="st-engine-sub"></em></div></div>
+        </div>
+        <div class="grid2">
+          <div class="card glow">
+            <h2 data-t="home.setup"></h2>
+            <ol class="checklist" id="checklist"></ol>
+            <div class="row"><button class="btn primary" id="home-auto" type="button" data-t="set.auto" hidden></button><button class="btn primary" data-go="console" type="button" data-t="home.goConsole"></button><button class="btn" data-go="settings" type="button" data-t="home.goSettings"></button></div>
+          </div>
+          <div class="card">
+            <h2 data-t="home.recent"></h2>
+            <div id="recent" class="recent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Console -->
+      <section class="view" data-view="console" hidden>
+        <div class="page-head"><h1 data-t="console.title"></h1><p data-t="console.sub"></p></div>
+        <div class="steps" id="steps">
+          <span class="step" data-s="1"><b>1</b><span data-t="step.find"></span></span>
+          <span class="step" data-s="2"><b>2</b><span data-t="step.link"></span></span>
+          <span class="step" data-s="3"><b>3</b><span data-t="step.browse"></span></span>
+          <span class="step" data-s="4"><b>4</b><span data-t="step.grab"></span></span>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2 data-t="console.find"></h2><button class="btn primary" id="discover" type="button" data-t="console.scan"></button></div>
+          <p class="note" data-t="console.findHint"></p>
+          <div id="consoles" class="consoles"></div>
+        </div>
+
+        <div class="card" id="link-card" hidden>
+          <h2 data-t="console.link"></h2>
+          <div class="grid2 tight">
+            <div class="sub-card">
+              <h3 data-t="console.pairTitle"></h3>
+              <p class="note" data-t="console.pairHint"></p>
+              <div class="row"><button class="btn" id="pair" type="button" data-t="console.pair"></button><span class="pill" id="pair-state"></span></div>
+            </div>
+            <div class="sub-card">
+              <h3 data-t="console.accountTitle"></h3>
+              <p class="note" data-t="console.accountHint"></p>
+              <input id="account" class="input" dir="ltr" inputmode="numeric" spellcheck="false" placeholder="7588664074623056078">
+            </div>
+          </div>
+          <div class="callout"><b data-t="console.beforeBrowse"></b> <span data-t="console.beforeBrowseText"></span></div>
+          <div class="row"><button class="btn primary big" id="browse" type="button" data-t="console.browse"></button><button class="btn danger" id="cancel" type="button" data-t="common.cancel" hidden></button></div>
+        </div>
+
+        <div class="card" id="saves-card" hidden>
+          <div class="card-head">
+            <h2 data-t="console.saves"></h2>
+            <input id="save-q" class="input search" type="search" data-tp="console.search">
+          </div>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th><input type="checkbox" id="sel-all"></th><th data-t="col.game"></th><th data-t="col.user"></th><th data-t="col.size"></th><th data-t="col.state"></th></tr></thead>
+            <tbody id="saves"></tbody>
+          </table></div>
+          <div class="row">
+            <button class="btn primary" id="grab" type="button" disabled></button>
+            <button class="btn danger" id="finish" type="button" data-t="console.finish"></button>
+            <span class="note" id="sel-count"></span>
+          </div>
+        </div>
+
+        <div class="card status-card">
+          <div class="card-head"><h2 data-t="common.status"></h2><button class="btn small" id="log-toggle" type="button" data-t="common.showLog"></button></div>
+          <p id="status" class="status" data-t="console.ready"></p>
+          <pre id="log" class="log" dir="ltr" hidden></pre>
+        </div>
+      </section>
+
+      <!-- Library -->
+      <section class="view" data-view="library" hidden>
+        <div class="page-head"><h1 data-t="lib.title"></h1><p data-t="lib.sub"></p></div>
+        <div class="card">
+          <div class="card-head"><h2 data-t="lib.grabbed"></h2><div class="row"><input id="lib-q" class="input search" type="search" data-tp="console.search"><button class="btn" id="lib-refresh" type="button" data-t="lib.refresh"></button><button class="btn" id="lib-open" type="button" data-t="lib.openFolder"></button></div></div>
+          <div id="library" class="lib-grid"></div>
+        </div>
+        <div class="card" id="restore-card" hidden>
+          <h2 data-t="restore.title"></h2>
+          <p class="note" id="restore-what"></p>
+          <div class="callout warn"><b data-t="restore.deleteFirst"></b> <span data-t="restore.deleteFirstText"></span></div>
+          <div class="pref"><span data-t="restore.copy"></span><div class="seg" id="seg-copy"><button type="button" data-v="orig" data-t="restore.orig"></button><button type="button" data-v="edited" data-t="restore.edited"></button></div></div>
+          <div id="restore-edited" class="sub-card" hidden>
+            <p class="note" data-t="restore.editedHint"></p>
+            <div class="row"><button class="btn" id="restore-pick" type="button" data-t="restore.pickSealed"></button></div>
+            <p class="status" id="restore-staged"></p>
+          </div>
+          <label class="field"><span data-t="restore.user"></span><select id="restore-user" class="input"></select></label>
+          <ol class="howto">
+            <li data-t="restore.s1"></li><li data-t="restore.s2"></li><li data-t="restore.s3"></li><li data-t="restore.s4"></li>
+          </ol>
+          <div class="row"><button class="btn primary big" id="restore-start" type="button" data-t="restore.start"></button><button class="btn" id="restore-close" type="button" data-t="common.close"></button><button class="btn danger" id="restore-cancel" type="button" data-t="common.cancel" hidden></button></div>
+          <p class="status" id="restore-status"></p>
+        </div>
+      </section>
+
+
+      <!-- Save Tools -->
+      <section class="view" data-view="tools" hidden>
+        <div class="page-head"><h1 data-t="tools.title"></h1><p data-t="tools.sub"></p></div>
+        <div class="grid2">
+          <div class="card">
+            <h2 data-t="tools.decrypt"></h2>
+            <p class="note" data-t="tools.decryptHint"></p>
+            <div class="pref"><span data-t="tools.platform"></span><div class="seg" id="seg-dplat"><button type="button" data-v="ps5">PS5</button><button type="button" data-v="ps4">PS4</button></div></div>
+            <button class="btn primary" id="t-decrypt-folder" type="button" data-t="tools.pickEncrypted"></button>
+          </div>
+          <div class="card">
+            <h2 data-t="tools.seal"></h2>
+            <p class="note" data-t="tools.sealHint"></p>
+            <div class="pref"><span data-t="tools.op"></span><div class="seg" id="seg-op"><button type="button" data-v="encrypt" data-t="tools.encrypt"></button><button type="button" data-v="resign" data-t="tools.resign"></button></div></div>
+            <div class="pref"><span data-t="tools.platform"></span><div class="seg" id="seg-splat"><button type="button" data-v="ps5">PS5</button><button type="button" data-v="ps4">PS4</button></div></div>
+            <label class="field"><span data-t="tools.account"></span><input id="t-account" class="input" dir="ltr" spellcheck="false" placeholder="7588664074623056078 / 695059c4f7acf8ce"></label>
+            <p class="callout" id="t-seal-hint" hidden></p>
+            <button class="btn primary" id="t-seal-folder" type="button" data-t="tools.pickDecrypted"></button>
+          </div>
+        </div>
+        <div class="card" id="job-card" hidden>
+          <div class="card-head"><h2 id="job-title"></h2><button class="btn danger small" id="job-cancel" type="button" data-t="common.cancel"></button></div>
+          <div class="bar"><i id="job-bar"></i></div>
+          <p class="status" id="job-status"></p>
+          <div class="row" id="job-done" hidden><button class="btn primary" id="job-open" type="button" data-t="tools.openResult"></button><button class="btn" id="job-edit" type="button" data-t="tools.editResult"></button><button class="btn" id="job-cheats" type="button" data-t="tools.cheatsResult"></button></div>
+          <pre class="log" id="job-log" dir="ltr"></pre>
+        </div>
+        <div class="callout" data-t="tools.privacy"></div>
+      </section>
+
+
+      <!-- PS4 cheats -->
+      <section class="view" data-view="cheats" hidden>
+        <div class="page-head"><h1 data-t="ch.title"></h1><p data-t="ch.sub"></p></div>
+        <div class="card ch-save">
+          <div class="card-head"><h2 data-t="ch.yourSave"></h2><button class="btn primary" id="ch-pick" type="button" data-t="ch.pick"></button></div>
+          <p class="note" id="ch-save-info" data-t="ch.pickHint"></p>
+        </div>
+        <div class="ch-layout">
+          <div class="card ch-games">
+            <div class="card-head"><h2 data-t="ch.games"></h2><button class="btn small" id="ch-refresh" type="button" data-t="lib.refresh"></button></div>
+            <input id="ch-q" class="input" type="search" data-tp="ch.search">
+            <p class="note" id="ch-count"></p>
+            <div id="ch-list" class="ch-list"></div>
+          </div>
+          <div class="card ch-main">
+            <div id="ch-empty" class="empty" data-t="ch.pickGame"></div>
+            <div id="ch-game" hidden>
+              <div class="card-head"><div><h2 id="ch-name"></h2><small class="gid" id="ch-id"></small></div><label class="note ch-only"><input type="checkbox" id="ch-only"> <span data-t="ch.onlySupported"></span></label></div>
+              <div id="ch-info" class="callout warn" hidden></div>
+              <div id="ch-cheats" class="ch-cheats"></div>
+              <div class="row ch-actions">
+                <button class="btn primary big" id="ch-apply" type="button" disabled></button>
+                <span class="note" id="ch-need"></span>
+              </div>
+              <div id="ch-results" class="ch-results" hidden></div>
+              <div class="row" id="ch-after" hidden>
+                <button class="btn" id="ch-open" type="button" data-t="tools.openResult"></button>
+                <button class="btn primary" id="ch-seal" type="button" data-t="ch.sealNow"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="note" data-t="ch.credit"></p>
+      </section>
+
+      <!-- Hex editor -->
+      <section class="view" data-view="editor" hidden>
+        <div class="page-head"><h1 data-t="hex.title"></h1><p data-t="hex.sub"></p></div>
+        <div class="card" id="hx-empty">
+          <p class="note" data-t="hex.emptyHint"></p>
+          <button class="btn primary big" id="hx-open" type="button" data-t="hex.open"></button>
+        </div>
+        <div id="hx-work" hidden>
+          <div class="card hx-bar">
+            <div class="hx-file"><b id="hx-name" dir="ltr"></b><small id="hx-meta" dir="ltr"></small></div>
+            <div class="row">
+              <button class="btn small" id="hx-undo" type="button" data-t="hex.undo"></button>
+              <button class="btn small" id="hx-redo" type="button" data-t="hex.redo"></button>
+              <button class="btn small" id="hx-open2" type="button" data-t="hex.openOther"></button>
+              <button class="btn small" id="hx-save-as" type="button" data-t="hex.saveCopy"></button>
+              <button class="btn primary small" id="hx-save" type="button" data-t="hex.save"></button>
+            </div>
+          </div>
+          <div class="hx-layout">
+            <div class="card hx-main">
+              <div class="row hx-tools">
+                <input id="hx-goto" class="input" dir="ltr" placeholder="0x1A40" style="width:130px">
+                <button class="btn small" id="hx-go" type="button" data-t="hex.goto"></button>
+                <span class="note" id="hx-cursor" dir="ltr"></span>
+              </div>
+              <div id="hx-view" class="hx-view" dir="ltr" tabindex="0"><div id="hx-spacer"></div><div id="hx-rows"></div></div>
+              <p class="note" data-t="hex.keys"></p>
+            </div>
+            <div class="hx-side">
+              <div class="card">
+                <h3 data-t="hex.inspector"></h3>
+                <table class="table hx-insp" id="hx-insp" dir="ltr"></table>
+                <div class="row"><input id="hx-setval" class="input" dir="ltr" placeholder="999999" style="flex:1"><select id="hx-settype" class="input" style="width:auto"><option value="u8">u8</option><option value="u16">u16</option><option value="u32" selected>u32</option><option value="i32">i32</option><option value="f32">float</option></select><button class="btn small" id="hx-set" type="button" data-t="hex.write"></button></div>
+              </div>
+              <div class="card">
+                <h3 data-t="hex.search"></h3>
+                <div class="seg" id="seg-find"><button type="button" data-v="num" data-t="hex.number"></button><button type="button" data-v="text" data-t="hex.text"></button><button type="button" data-v="hex">Hex</button></div>
+                <div class="row"><input id="hx-q" class="input" dir="ltr" style="flex:1"><button class="btn small primary" id="hx-find" type="button" data-t="hex.find"></button></div>
+                <div class="row"><button class="btn small" id="hx-narrow" type="button" data-t="hex.narrow" disabled></button><span class="note" id="hx-found"></span></div>
+                <div id="hx-results" class="hx-results" dir="ltr"></div>
+              </div>
+              <div class="card">
+                <h3 data-t="hex.compare"></h3>
+                <p class="note" data-t="hex.compareHint"></p>
+                <button class="btn small" id="hx-cmp" type="button" data-t="hex.loadSecond"></button>
+                <p class="note" id="hx-cmp-out"></p>
+                <div id="hx-diffs" class="hx-results" dir="ltr"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Community -->
+      <section class="view" data-view="community" hidden>
+        <div class="page-head"><h1 data-t="cm.title"></h1><p data-t="cm.sub"></p></div>
+        <div class="card" id="cm-noserver" hidden><p class="note" data-t="cm.noServer"></p><button class="btn" data-go="settings" type="button" data-t="home.goSettings"></button></div>
+        <div class="card" id="cm-account">
+          <div id="cm-out">
+            <h2 data-t="cm.account"></h2>
+            <div class="grid2 tight">
+              <label class="field"><span data-t="cm.username"></span><input id="cm-user" class="input" autocomplete="username" spellcheck="false"></label>
+              <label class="field"><span data-t="cm.password"></span><input id="cm-pass" class="input" type="password" autocomplete="current-password"></label>
+            </div>
+            <div class="row"><button class="btn primary" id="cm-login" type="button" data-t="cm.login"></button><button class="btn" id="cm-register" type="button" data-t="cm.register"></button><span class="note" id="cm-auth-msg"></span></div>
+          </div>
+          <div id="cm-in" class="cm-in" hidden><span class="cm-avatar" id="cm-av"></span><div><b id="cm-name"></b><small id="cm-role"></small></div><button class="btn small" id="cm-logout" type="button" data-t="cm.logout"></button></div>
+        </div>
+        <div class="steps cm-tabs" id="cm-tabs">
+          <button class="step on" type="button" data-tab="saves" data-t="cm.tabSaves"></button>
+          <button class="step" type="button" data-tab="share" data-t="cm.tabShare"></button>
+          <button class="step" type="button" data-tab="chat" data-t="cm.tabChat"></button>
+          <button class="step" type="button" data-tab="mine" data-t="cm.tabMine"></button>
+          <button class="step" type="button" data-tab="review" data-t="cm.tabReview" hidden></button>
+        </div>
+        <div class="card cm-pane" data-pane="saves">
+          <div class="card-head"><h2 data-t="cm.shared"></h2><div class="row"><input id="cm-q" class="input search" type="search" data-tp="console.search"><button class="btn" id="cm-refresh" type="button" data-t="lib.refresh"></button></div></div>
+          <div id="cm-saves" class="lib-grid"></div>
+          <div class="row"><button class="btn" id="cm-more" type="button" data-t="cm.more" hidden></button></div>
+        </div>
+        <div class="card cm-pane" data-pane="share" hidden>
+          <h2 data-t="cm.shareTitle"></h2>
+          <p class="note" data-t="cm.shareHint"></p>
+          <div class="row"><button class="btn" id="cm-pick" type="button" data-t="cm.pickZip"></button><span class="note" id="cm-file" dir="ltr"></span></div>
+          <div class="grid2 tight">
+            <label class="field"><span data-t="cm.game"></span><input id="cm-game" class="input" placeholder="Gran Turismo 7"></label>
+            <label class="field"><span data-t="cm.titleId"></span><input id="cm-tid" class="input" dir="ltr" placeholder="PPSA01234" spellcheck="false"></label>
+            <label class="field"><span data-t="cm.region"></span><input id="cm-region" class="input" dir="ltr" placeholder="EU / US / JP"></label>
+            <label class="field"><span data-t="cm.version"></span><input id="cm-ver" class="input" dir="ltr" placeholder="1.05"></label>
+          </div>
+          <label class="field"><span data-t="cm.desc"></span><textarea id="cm-desc" class="input" rows="3"></textarea></label>
+          <div class="row"><button class="btn primary" id="cm-share" type="button" data-t="cm.shareBtn"></button><span class="note" id="cm-share-msg"></span></div>
+        </div>
+        <div class="card cm-pane" data-pane="chat" hidden>
+          <div id="cm-chat" class="cm-chat"></div>
+          <div class="row cm-compose"><input id="cm-msg" class="input" maxlength="500" data-tp="cm.msgPh"><button class="btn primary" id="cm-send" type="button" data-t="cm.send"></button></div>
+        </div>
+        <div class="card cm-pane" data-pane="mine" hidden><div id="cm-mine" class="cm-list"></div></div>
+        <div class="card cm-pane" data-pane="review" hidden><div id="cm-review" class="cm-list"></div></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="view" data-view="settings" hidden>
+        <div class="page-head"><h1 data-t="set.title"></h1><p data-t="set.sub"></p></div>
+        <div class="card">
+          <h2 data-t="set.look"></h2>
+          <div class="pref"><span data-t="set.lang"></span><div class="seg" id="seg-lang"><button type="button" data-v="ar">العربية</button><button type="button" data-v="en">English</button></div></div>
+          <div class="pref"><span data-t="set.theme"></span><div class="themes" id="themes"></div></div>
+          <div class="pref"><span data-t="set.fx"></span><div class="seg" id="seg-fx"></div></div>
+        </div>
+        <div class="card">
+          <h2 data-t="set.engine"></h2>
+          <p class="note" data-t="set.engineHint"></p>
+          <label class="field"><span data-t="set.garlic"></span><span class="file-row"><input id="s-garlic" class="input" dir="ltr" spellcheck="false"><button class="btn" id="pick-garlic" type="button" data-t="common.browse"></button></span></label>
+          <label class="field"><span data-t="set.python"></span><input id="s-python" class="input" dir="ltr" spellcheck="false" placeholder="python"></label>
+          <div class="row"><button class="btn primary" id="auto-setup" type="button" data-t="set.auto"></button><button class="btn" id="check-engine" type="button" data-t="set.check"></button><span class="note" id="engine-check"></span></div>
+        </div>
+        <div class="card">
+          <h2 data-t="set.oracle"></h2>
+          <p class="note" data-t="set.oracleHint"></p>
+          <div class="pref"><span data-t="set.oracleMode"></span><div class="seg" id="seg-oracle"><button type="button" data-v="remote" data-t="set.remote"></button><button type="button" data-v="local" data-t="set.local"></button></div></div>
+          <div class="grid2 tight">
+            <label class="field"><span data-t="set.server"></span><input id="s-server" class="input" dir="ltr" spellcheck="false"></label>
+            <label class="field"><span data-t="set.key"></span><input id="s-key" class="input" dir="ltr" type="password" spellcheck="false" data-tp="set.keyPh"></label>
+            <label class="field"><span data-t="set.localIp"></span><input id="s-oip" class="input" dir="ltr" spellcheck="false"></label>
+            <label class="field"><span data-t="set.localPort"></span><input id="s-oport" class="input" dir="ltr" inputmode="numeric"></label>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-t="set.community"></h2>
+          <p class="note" data-t="set.communityHint"></p>
+          <label class="field"><span data-t="set.communityUrl"></span><input id="s-cm" class="input" dir="ltr" spellcheck="false" placeholder="https://cruyfford-saves-community.example.workers.dev"></label>
+        </div>
+        <div class="card">
+          <h2 data-t="set.storage"></h2>
+          <label class="field"><span data-t="set.downloads"></span><span class="file-row"><input id="s-dl" class="input" dir="ltr" readonly><button class="btn" id="pick-dl" type="button" data-t="common.change"></button></span></label>
+          <div class="row"><button class="btn primary" id="save-settings" type="button" data-t="set.save"></button><span class="note" id="settings-msg"></span></div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="view" data-view="about" hidden>
+        <div class="page-head"><h1 data-t="about.title"></h1><p><span dir="ltr">Cruyfford Saves v<span id="version">1.0.0</span></span></p></div>
+        <div class="card">
+          <p data-t="about.p1"></p>
+          <p data-t="about.p2"></p>
+          <p class="note" data-t="about.p3"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="power" class="modal">
+    <div class="pulse">⏻</div>
+    <h2 data-t="power.title"></h2>
+    <p data-t="power.text"></p>
+  </dialog>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="tools.js"></script>
+  <script src="hex.js"></script>
+  <script src="cheats.js"></script>
+  <script src="community.js"></script>
+</body>
+</html>

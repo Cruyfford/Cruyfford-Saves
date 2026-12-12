@@ -1,0 +1,65 @@
+{
+  "name": "cruyfford-saves",
+  "productName": "Cruyfford Saves",
+  "version": "1.6.0",
+  "description": "PS5 save manager over Data Transfer (Arabic / English), driving earthonion's GarlicTransfer engine",
+  "author": "CRUYFFORD",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main/main.cjs && node --check src/main/engine.cjs && node --check src/main/preload.cjs && node --check src/renderer/app.js && node --check src/renderer/i18n.js && node --check src/main/garlic.cjs && node --check src/main/tools.cjs && node --check src/renderer/hex.js && node --check src/main/sw.cjs && node --check src/main/cheats.cjs && node --check src/renderer/tools.js && node --check src/renderer/cheats.js && node --check src/main/bsd.cjs && node --check src/main/community.cjs && node --check src/renderer/community.js && node --check src/main/setup.cjs",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.cruyfford.saves",
+    "productName": "Cruyfford Saves",
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor",
+        "to": ".",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Cruyfford-Saves-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Cruyfford-Saves-Portable-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  }
+}

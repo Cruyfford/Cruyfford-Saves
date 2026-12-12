@@ -1,0 +1,17 @@
+name = "cruyfford-saves-community"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Usernames that become admins (can review saves, remove saves and mute in chat).
+[vars]
+ADMIN_USERS = "CRUYFFORD"
+MAX_SAVE_MB = "50"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cruyfford-saves"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "cruyfford-saves-files"
